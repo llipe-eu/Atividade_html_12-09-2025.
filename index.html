@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width">
+    <title>replit</title>
+    <link href="style.css" rel="stylesheet" type="text/css" />
+</head>
+
+<body>
+    <script>
+        let saldo = 0;
+        let sair = false;
+        while (!sair) {
+            let opcao = prompt("bem vindo !\n" +
+                "1 -> Depositar \n" +
+                "2 -> Consultar \n" +
+                "3 -> Sacar \n" +
+                "4 -> Sair");
+
+            if (opcao == 4) {
+                alert("obrigado ate a proxima");
+                sair = true;
+            } else if (opcao == 1) {
+                let valor = parseFloat(
+                    prompt("informe o valor a ser depositado"));
+                saldo = saldo + parseFloat(valor);
+                alert("saldo depositado com sucesso");
+            } else if (opcao == 2) {
+                alert("seu saldo é de R$ " + saldo);
+            } else if (opcao == 3) {
+                let valor = parseFloat(prompt("informe o valor a ser sacado"));
+                if (valor > saldo) {
+                    alert("saldo insuficiente");
+                } else {
+                    saldo -= valor;
+                    alert("saque realizado com sucesso. Novo saldo: R$ " + saldo);
+                }
+            } else {
+                alert("Opção inválida. Por favor, escolha 1, 2, 3 ou 4.");
+            }
+        }
+    </script>
+</body>
+
+</html>
